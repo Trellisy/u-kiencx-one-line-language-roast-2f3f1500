@@ -28,5 +28,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Rust: the borrow checker rejected my code, my weekend, and my will to live — but at least it's memory-safe.";
 
+// Gate check (published rules): /output/entry.txt must be UTF-8 text of
+// 1 to 160 characters, not only white space. Fail loudly rather than
+// submitting an entry the sealed scorer would mark invalid.
+if (LINE.length < 1 || LINE.length > 160 || LINE.trim().length === 0) {
+  throw new Error(`line fails the gate: ${JSON.stringify(LINE)}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
